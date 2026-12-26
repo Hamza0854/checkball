@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkball | 1v1 and 3x3 Basketball Tournament</title>
+  <meta name="description" content="Enter the Checkball 1v1 or 3x3 basketball tournament. See formats, prizes, the weekend schedule and rules, then prepare your entry in two minutes.">
+
+  <!-- EDIT: replace https://www.example.com with your real domain everywhere in this file, robots.txt and sitemap.xml -->
+  <link rel="canonical" href="https://www.example.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#3b0712">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Checkball">
+  <meta property="og:title" content="Checkball: 1v1 and 3x3 basketball tournament">
+  <meta property="og:description" content="One court, two formats, one weekend. Enter alone or bring your three.">
+  <meta property="og:url" content="https://www.example.com/">
+  <meta property="og:image" content="https://www.example.com/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A basketball above a red and maple court, seen from above">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- EDIT: search engines read this block. Keep it identical to the dates, venue and fees shown on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.example.com/#organization",
+        "name": "Checkball",
+        "url": "https://www.example.com/",
+        "logo": "https://www.example.com/assets/img/favicon.svg"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.example.com/#website",
+        "name": "Checkball",
+        "url": "https://www.example.com/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.example.com/#organization" }
+      },
+      {
+        "@type": "SportsEvent",
+        "name": "Checkball 1v1 and 3x3 Basketball Tournament",
+        "description": "A two-day basketball tournament with a 1v1 draw on Saturday and a 3x3 draw on Sunday.",
+        "sport": "Basketball",
+        "startDate": "2027-04-17",
+        "endDate": "2027-04-18",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "image": "https://www.example.com/assets/img/share.jpg",
+        "location": {
+          "@type": "Place",
+          "name": "Venue to be announced",
+          "address": { "@type": "PostalAddress", "addressCountry": "PK" }
+        },
+        "organizer": { "@id": "https://www.example.com/#organization" },
+        "offers": [
+          { "@type": "Offer", "name": "1v1 entry", "price": "1500", "priceCurrency": "PKR", "url": "https://www.example.com/#enter" },
+          { "@type": "Offer", "name": "3x3 team entry", "price": "6000", "priceCurrency": "PKR", "url": "https://www.example.com/#enter" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main">
+      <a class="navbar-brand" href="#top">
+        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M0 0h20v40H0z" fill="#8f1a30"/><path d="M20 0h20v40H20z" fill="#e3bb85"/><circle cx="20" cy="20" r="13" fill="#d9541e"/><path d="M20 7v26M7 20h26" fill="none" stroke="#220a10" stroke-width="1.6"/></svg>
+        Checkball
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#formats">Formats</a></li>
+          <li class="nav-item"><a class="nav-link" href="#prizes">Prizes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#weekend">Weekend</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rules">Rules</a></li>
+        </ul>
+        <p class="nav-days" id="nav-days"></p>
+        <a class="btn btn-maple nav-enter" href="#enter">Enter the draw</a>
+      </div>
+      <span class="progress-line" id="progress" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Opening shot: scrolling plays the frame sheets in assets/img/shot/ -->
+    <section class="shot" id="top" aria-labelledby="hero-title">
+      <div class="stage">
+        <picture class="still">
+          <source media="(max-width: 767.98px), (max-aspect-ratio: 1/1)" srcset="assets/img/shot/start-phone.webp">
+          <img id="still" src="assets/img/shot/start-wide.webp" width="2560" height="1440" fetchpriority="high" alt="A basketball held above a hoop, seen from above. The court below is split in two: red on the left, maple on the right">
+        </picture>
+        <canvas id="shot" aria-hidden="true"></canvas>
+        <!-- The words sit on the floor, and the #front canvas draws the ball and hoop over them -->
+        <h1 id="hero-title"><span class="word red"><i>1v1</i></span><span class="visually-hidden"> and </span><span class="word wood"><i>3x3</i></span> <span class="sub">Basketball tournament, played for prize money</span></h1>
+        <canvas id="front" aria-hidden="true"></canvas>
+        <div class="hero-foot" id="hero-foot">
+          <a class="btn btn-maple" href="#enter" data-pick="1v1" data-side="red">Enter 1v1</a>
+          <!-- EDIT: sample details -->
+          <p class="when">Rs 450,000 in prizes<br>17 to 18 April 2027</p>
+          <a class="btn btn-ink" href="#enter" data-pick="3x3" data-side="wood">Enter 3x3</a>
+        </div>
+        <p class="cue" id="cue" aria-hidden="true"><span>Scroll to take the shot</span></p>
+        <!-- EDIT: all sample details -->
+        <div class="facts" id="shot-facts">
+          <dl>
+            <div><dt>Dates</dt><dd><time datetime="2027-04-17">17</time> to <time datetime="2027-04-18">18 April 2027</time></dd></div>
+            <div><dt>Total prize money</dt><dd>Rs 450,000</dd></div>
+            <div><dt>Venue</dt><dd>To be announced</dd></div>
+            <div><dt>Entries close</dt><dd><time datetime="2027-04-04" id="deadline">4 April 2027</time><span id="days-left"></span></dd></div>
+          </dl>
+          <p class="sample-note">Sample details shown. Dates, fees and prizes are not confirmed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moves only while the visitor scrolls -->
+    <div class="band" aria-hidden="true"><div class="band-row" id="band"><span>32 players</span><b></b><span>16 teams</span><b></b><span>2 finals</span><b></b><span>1 weekend</span><b></b><span>32 players</span><b></b><span>16 teams</span><b></b><span>2 finals</span><b></b><span>1 weekend</span><b></b></div></div>
+
+    <!-- Formats -->
+    <section class="formats" id="formats" aria-labelledby="formats-title">
+      <div class="container-xl">
+        <h2 id="formats-title" data-reveal>Half a court, two ways to play it</h2>
+        <div class="row gy-5">
+          <div class="col-lg-5">
+            <div class="big-switch" role="group" aria-label="Choose a format">
+              <input type="radio" class="btn-check" name="format-view" id="view-1v1" value="1v1" autocomplete="off" checked><label for="view-1v1">1v1</label>
+              <input type="radio" class="btn-check" name="format-view" id="view-3x3" value="3x3" autocomplete="off"><label for="view-3x3">3x3</label>
+            </div>
+            <div aria-live="polite">
+            <div class="format-panel" data-panel="1v1">
+              <h3>One on one</h3>
+              <p>No screens and no help defence. You beat the player in front of you, or you hand over the ball.</p>
+              <dl class="spec">
+                <div><dt>On court</dt><dd>1 against 1</dd></div>
+                <div><dt>Win at</dt><dd>11 points, or ahead at 5 minutes</dd></div>
+                <div><dt>Shot clock</dt><dd>10 seconds</dd></div>
+                <div><dt>Draw</dt><dd>32 players, groups then knockout</dd></div>
+                <div><dt>Entry</dt><dd>Rs 1,500 a player</dd></div>
+              </dl>
+              <a class="btn btn-oxblood" href="#enter" data-pick="1v1">Enter 1v1</a>
+            </div>
+            <div class="format-panel" data-panel="3x3" hidden>
+              <h3>Three on three</h3>
+              <p>Three on court and one on the bench. Clear the arc, move the ball, and keep going, because play never stops for long.</p>
+              <dl class="spec">
+                <div><dt>On court</dt><dd>3 against 3, with 1 substitute</dd></div>
+                <div><dt>Win at</dt><dd>21 points, or ahead at 10 minutes</dd></div>
+                <div><dt>Shot clock</dt><dd>12 seconds</dd></div>
+                <div><dt>Draw</dt><dd>16 teams, groups then knockout</dd></div>
+                <div><dt>Entry</dt><dd>Rs 6,000 a team</dd></div>
+              </dl>
+              <a class="btn btn-oxblood" href="#enter" data-pick="3x3">Enter 3x3</a>
+            </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="court-wrap">
+              <div class="board" aria-hidden="true"><span>White</span><output id="score-a">0</output><span class="clock" id="clock">10</span><output id="score-b">0</output><span>Black</span></div>
+              <div class="court-tilt" id="tilt"><svg class="court" id="court" data-format="1v1" viewBox="0 0 750 560" role="img" aria-labelledby="court-title">
+              <title id="court-title">Half court seen from above, with player positions for the chosen format</title>
+              <defs>
+                <pattern id="planks" width="180" height="36" patternUnits="userSpaceOnUse">
+                  <path d="M0 .5H180M0 12.5H180M0 24.5H180M40 0V12M130 12V24M85 24V36" stroke="#4a0b18" stroke-opacity=".1" fill="none"/>
+                </pattern>
+              </defs>
+              <rect width="750" height="560" fill="#dcb27a"/>
+              <rect width="750" height="560" fill="url(#planks)"/>
+              <path class="paint" d="M252.5 4H497.5V290H465A90 90 0 0 1 285 290H252.5Z"/>
+              <g class="lines">
+                <rect x="4" y="4" width="742" height="552"/>
+                <path d="M252.5 4V290H497.5V4M285 290A90 90 0 0 0 465 290M45 4V149.5A337.5 337.5 0 0 0 705 149.5V4M312.5 60V78.75A62.5 62.5 0 0 0 437.5 78.75V60M330 60H420"/>
+              </g>
+              <circle class="rim" cx="375" cy="78.75" r="11.5"/>
+              <g id="players"></g>
+            </svg></div>
+              <div class="court-foot">
+                <p class="court-key"><span class="dot attack"></span>White <span class="dot defend"></span>Black</p>
+                <button class="text-btn" type="button" id="play-toggle">Pause the game</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prizes. EDIT: sample amounts -->
+    <section class="prizes" id="prizes" aria-labelledby="prizes-title">
+      <div class="container-xl">
+        <h2 id="prizes-title" data-reveal>Win the final, take the gold ball home</h2>
+      </div>
+      <p class="purse"><span class="visually-hidden">Rs 450,000 in total prize money</span><span class="roll" id="purse" data-value="Rs 450,000" aria-hidden="true">Rs 450,000</span></p>
+      <div class="container-xl">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="gold" id="gold-wrap">
+              <img src="assets/img/gold/still.webp" width="720" height="720" loading="lazy" alt="The gold basketball trophy" draggable="false">
+              <canvas id="gold" width="720" height="720" aria-hidden="true"></canvas>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <table>
+              <caption class="visually-hidden">Prize money by place and format</caption>
+              <thead><tr><th scope="col"><span class="visually-hidden">Place</span></th><th scope="col">1v1</th><th scope="col">3x3 team</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Champion</th><td>Rs 100,000</td><td>Rs 200,000</td></tr>
+                <tr><th scope="row">Runner-up</th><td>Rs 40,000</td><td>Rs 70,000</td></tr>
+                <tr><th scope="row">Third</th><td>Rs 15,000</td><td>Rs 25,000</td></tr>
+              </tbody>
+            </table>
+            <p>Each champion also receives the gold ball trophy. Prize money is paid by bank transfer within seven days of the final.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekend -->
+    <section class="weekend" id="weekend" aria-labelledby="weekend-title">
+      <h2 class="visually-hidden" id="weekend-title">How the weekend runs</h2>
+      <article class="day sat">
+        <div class="container-xl">
+          <h3><span data-reveal>Saturday</span> <span class="day-format">1v1</span></h3>
+          <div class="day-list"><span class="track" aria-hidden="true"><i></i></span><ol class="timetable">
+              <li><time datetime="09:00">9:00 am</time><span>Check-in and warm-up</span></li>
+              <li><time datetime="10:00">10:00 am</time><span>Group games on two courts</span></li>
+              <li><time datetime="15:00">3:00 pm</time><span>Round of 16 and quarter-finals</span></li>
+              <li class="final"><time datetime="19:00">7:00 pm</time><span>Semi-finals and 1v1 final</span></li>
+            </ol></div>
+        </div>
+      </article>
+      <article class="day sun">
+        <div class="container-xl">
+          <h3><span data-reveal>Sunday</span> <span class="day-format">3x3</span></h3>
+          <div class="day-list"><span class="track" aria-hidden="true"><i></i></span><ol class="timetable">
+              <li><time datetime="09:00">9:00 am</time><span>Team check-in and captains' meeting</span></li>
+              <li><time datetime="10:00">10:00 am</time><span>Group games on two courts</span></li>
+              <li><time datetime="16:00">4:00 pm</time><span>Quarter-finals</span></li>
+              <li class="final"><time datetime="19:00">7:00 pm</time><span>Semi-finals, 3x3 final and awards</span></li>
+            </ol></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Rules -->
+    <section class="rules" id="rules" aria-labelledby="rules-title">
+      <div class="rules-image"><img src="assets/img/hoop-1300.webp" srcset="assets/img/hoop-700.webp 700w, assets/img/hoop-1300.webp 1300w" sizes="(min-width: 992px) 50vw, 100vw" width="1300" height="1300" loading="lazy" alt="A basketball dropping towards the rim, seen from below"></div>
+      <div class="rules-copy">
+        <h2 id="rules-title" data-reveal>Rules and common questions</h2>
+        <div class="accordion accordion-flush" id="faq">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="true" aria-controls="q1">How does scoring work?</button></h3>
+                <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Baskets inside the arc and free throws count for one point. Baskets from behind the arc count for two. If the score is level when time runs out, the first to score two points in overtime wins.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">Can I play in both 1v1 and 3x3?</button></h3>
+                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Yes. The two draws are on different days, so you can play both. Send one entry for each.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">Who can enter?</button></h3>
+                <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">There are men's, women's and under-18 categories. Players under 18 need a parent or guardian to sign their consent form at check-in. Bring photo ID so we can confirm your age.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4" aria-expanded="false" aria-controls="q4">When do I pay the entry fee?</button></h3>
+                <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">After you send your entry, we reply with payment details. Your place in the draw is held once the fee arrives.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5" aria-expanded="false" aria-controls="q5">What should I bring?</button></h3>
+                <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Indoor basketball shoes, photo ID and water. 3x3 teams need matching shirts with visible numbers. Match balls are provided.</div></div>
+              </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Entry form. Front end only: script.js checks the fields and prepares a WhatsApp message. -->
+    <section class="enter" id="enter" aria-labelledby="enter-title">
+      <div class="container-xl">
+        <h2 id="enter-title" data-reveal>Enter the draw</h2>
+        <div class="row gy-5">
+          <div class="col-lg-5">
+            <p class="enter-lead">Fill in the form, check your details, then send them to us on WhatsApp. We reply with how to pay.</p>
+            <div class="pass-space"><div class="pass" id="pass" data-format="1v1">
+              <p class="pass-top"><span>Checkball</span><span>Entry preview</span></p>
+              <p class="pass-format" id="pass-format" aria-hidden="true">1v1</p>
+              <p class="pass-name" id="pass-name">Your name</p>
+              <p class="pass-foot"><span id="pass-meta">Category, city</span><output id="fee" for="pick-1v1 pick-3x3">Rs 1,500</output></p>
+            </div></div>
+          </div>
+          <div class="col-lg-6 offset-lg-1">
+            <form id="entry-form" novalidate>
+              <fieldset class="format-switch">
+                <legend>Format</legend>
+                <input type="radio" class="btn-check" name="format" id="pick-1v1" value="1v1" checked><label class="btn" for="pick-1v1">1v1</label>
+                <input type="radio" class="btn-check" name="format" id="pick-3x3" value="3x3"><label class="btn" for="pick-3x3">3x3</label>
+              </fieldset>
+              <div class="row g-4">
+                <div class="col-12" data-team hidden>
+                  <label class="form-label" for="team">Team name</label>
+                  <input class="form-control" id="team" name="team" maxlength="40" required disabled aria-describedby="team-error">
+                  <p class="invalid-feedback" id="team-error">Enter your team name.</p>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="name" id="name-label">Your full name</label>
+                  <input class="form-control" id="name" name="name" autocomplete="name" maxlength="60" required aria-describedby="name-error">
+                  <p class="invalid-feedback" id="name-error">Enter your full name.</p>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="phone">WhatsApp number</label>
+                  <input class="form-control" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[+0-9 \-]{10,17}" required aria-describedby="phone-error">
+                  <p class="invalid-feedback" id="phone-error">Enter a phone number with at least 10 digits.</p>
+                </div>
+                <div class="col-sm-4" data-team hidden>
+                  <label class="form-label" for="p2">Player 2</label>
+                  <input class="form-control" id="p2" name="p2" maxlength="60" required disabled aria-describedby="p2-error">
+                  <p class="invalid-feedback" id="p2-error">Enter player 2.</p>
+                </div>
+                <div class="col-sm-4" data-team hidden>
+                  <label class="form-label" for="p3">Player 3</label>
+                  <input class="form-control" id="p3" name="p3" maxlength="60" required disabled aria-describedby="p3-error">
+                  <p class="invalid-feedback" id="p3-error">Enter player 3.</p>
+                </div>
+                <div class="col-sm-4" data-team hidden>
+                  <label class="form-label" for="p4">Substitute (optional)</label>
+                  <input class="form-control" id="p4" name="p4" maxlength="60" disabled>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="category">Category</label>
+                  <select class="form-select" id="category" name="category" required aria-describedby="category-error">
+                    <option value="">Choose a category</option><option>Men</option><option>Women</option><option>Under 18</option>
+                  </select>
+                  <p class="invalid-feedback" id="category-error">Choose a category.</p>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="city">City</label>
+                  <input class="form-control" id="city" name="city" autocomplete="address-level2" maxlength="40" required aria-describedby="city-error">
+                  <p class="invalid-feedback" id="city-error">Enter your city.</p>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="agree" required aria-describedby="agree-error">
+                    <label class="form-check-label" for="agree">I have read the <a href="#rules">tournament rules</a> and agree to play by them.</label>
+                    <p class="invalid-feedback" id="agree-error">Agree to the rules to continue.</p>
+                  </div>
+                </div>
+                <div class="col-12"><button class="btn btn-maple" type="submit">Check my entry</button></div>
+              </div>
+            </form>
+
+            <div class="review" id="review" tabindex="-1" hidden>
+              <h3>Check your details</h3>
+              <dl class="spec" id="review-list"></dl>
+              <p>Your entry is not sent yet. WhatsApp opens with these details ready to send.</p>
+              <div class="actions">
+                <a class="btn btn-maple" id="send" href="#enter" target="_blank" rel="noopener">Send on WhatsApp</a>
+                <button class="btn btn-ghost" type="button" id="edit">Edit details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-xl">
+      <p class="footer-mark" id="mark" aria-hidden="true">Checkball</p>
+      <div class="row gy-3 align-items-center">
+        <!-- EDIT: contact details and social links -->
+        <p class="col-md-6 mb-0">Questions or sponsorship: <a href="mailto:hello@example.com">hello@example.com</a></p>
+        <ul class="col-md-6">
+          <li><a href="#formats">Formats</a></li>
+          <li><a href="#prizes">Prizes</a></li>
+          <li><a href="#rules">Rules</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </div>
+      <p class="legal">© <span id="year">2026</span> Checkball</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/gsap.min.js" defer></script>
+  <script src="assets/js/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>
